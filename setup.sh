@@ -65,7 +65,7 @@ then
 fi
 # Import and locally-sign GPG public keys
 public_keys=(
-  "519E74EE9A65A441395531E91E6BEB6FED57655B https://github.com/smockle.gpg"
+  "F7789DF955725D90BA0E6603F607808321AF5FDB https://github.com/smockle.gpg"
   "968479A1AFF927E37D1A566BB5690EEEBB952194 https://github.com/web-flow.gpg"
 )
 for key in "${public_keys[@]}"; do

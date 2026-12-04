@@ -3,7 +3,7 @@
 [user]
 	name = Clay Miller
 	email = clay@smockle.com
-	signingkey = 1E6BEB6FED57655B
+	signingkey = F7789DF955725D90BA0E6603F607808321AF5FDB
 
 [commit]
 	gpgsign = true
