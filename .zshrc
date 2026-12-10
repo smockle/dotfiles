@@ -138,12 +138,6 @@ upgrade() {
   brew bundle upgrade --global
   brew upgrade --yes
   brew cleanup
-  local -a gems=(${(f)"$(ruby -rrubygems -e 'puts Gem::Specification.select { |s| s.base_dir == Gem.dir && !File.symlink?(s.loaded_from) }.map(&:name).uniq.sort')"})
-  local -a excluded_gems=(${(f)"$(ruby -rrubygems -e 'puts Gem::Specification.select { |s| s.base_dir == Gem.dir && File.symlink?(s.loaded_from) }.map(&:name).uniq.sort')"})
-  (( $#gems )) && gem update --no-document "${gems[@]}"
-  (( ${#${(@)gems:|excluded_gems}} )) && gem cleanup "${(@)gems:|excluded_gems}"
-  local -a pip_packages=(${(f)"$(pip3 list --outdated --format=freeze | cut -d= -f1)"})
-  (( $#pip_packages )) && pip3 install --upgrade "${pip_packages[@]}"
   npm update -g
   gh extensions upgrade --all
   copilot update

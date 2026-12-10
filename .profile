@@ -11,29 +11,6 @@ fi
 export HOMEBREW_PREFIX="${HOMEBREW_PREFIX:-/opt/homebrew}"
 export HOMEBREW_UPGRADE_GREEDY=1
 
-# RUBY
-
-# Add brew-installed ruby
-if [ -d "${HOMEBREW_PREFIX}/opt/ruby/bin" ]; then
-  case ":${PATH}:" in
-    *:"${HOMEBREW_PREFIX}/opt/ruby/bin":*) ;;
-    *) PATH="${HOMEBREW_PREFIX}/opt/ruby/bin${PATH+:$PATH}" ;;
-  esac
-fi
-
-# Use brew-installed ruby’s gem directory
-if [ -d "${HOMEBREW_PREFIX}/lib/ruby/gems" ]; then
-  GEM_PATH=$("${HOMEBREW_PREFIX}/opt/ruby/bin/ruby" -rrubygems -rrbconfig -e 'print [Gem.default_dir, File.join(RbConfig::CONFIG["rubylibprefix"], "gems", RbConfig::CONFIG["ruby_version"])].join(":")' 2>/dev/null)
-  GEM_HOME="${GEM_PATH%%:*}"
-  if [ -n "${GEM_HOME}" ]; then
-    case ":${PATH}:" in
-      *:"${GEM_HOME}/bin":*) ;;
-      *) PATH="${GEM_HOME}/bin${PATH+:$PATH}" ;;
-    esac
-    export GEM_HOME GEM_PATH
-  fi
-fi
-
 # NODE.JS
 
 # Add brew-installed node, but let npm-installed npm take precedence

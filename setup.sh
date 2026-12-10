@@ -27,15 +27,6 @@ npm config set init-author-email "clay@smockle.com"
 npm config set init-author-name "Clay Miller"
 npm config set init-author-url "https://www.smockle.com"
 
-# Configure ruby
-if [[ "$os" == "macOS" ]]; then
-  cat > "${HOME}/.gemrc" << EOF
-gem: --no-document --no-user-install
-install: --no-document --no-user-install
-update: --no-document --no-user-install
-EOF
-fi
-
 # Configure vim
 if [[ "$os" == "macOS" ]]; then
   tee -a "${HOME}/.vimrc" << EOF >/dev/null 2>&1
