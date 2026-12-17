@@ -99,6 +99,8 @@ ls() {
     [[ -L $a && -d $a ]] && set -- -L "$@"
     break
   done
+  # Show file type markers
+  set -- -F "$@"
   if command ls --color -d . >/dev/null 2>&1; then
     command ls --color=auto "$@"
   else
@@ -166,8 +168,12 @@ autoload -Uz compinit
 # https://superuser.com/a/1092328
 zstyle ':completion:*' matcher-list '' 'm:{a-zA-Z}={A-Za-z}'
 
-# Menu selection
+# Menu selection with colors
 zstyle ':completion:*' menu yes select
+zstyle ':completion:*:default' list-colors \
+  'di=34' 'ln=35' 'ex=31' 'so=32' 'pi=33' \
+  'bd=34;46' 'cd=34;43' 'su=30;41' 'sg=30;46' \
+  'tw=30;42' 'ow=30;43' 'st=34'
 zmodload zsh/complist
 
 # Finish completion and execute with (return)
